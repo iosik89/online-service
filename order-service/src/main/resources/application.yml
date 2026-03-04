@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: order-service
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    password: postgres
+    username: postgres
+    url: jdbc:postgresql://localhost/orders
+  jpa:
+    hibernate:
+      ddl-auto: create
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      acks: all
+    consumer:
+      group-id: order-service-group
+      auto-offset-reset: earliest
+    listener:
+      concurrency: ${app.kafka.partitions-count}
+    retry:
+      topic:
+        enabled: true
+        attempts: 3
+        delay: 2000
+        multiplier: 2
+
+app:
+  kafka:
+    partitions-count: 3
+
+server:
+  port: 8080
